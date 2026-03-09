@@ -2,6 +2,8 @@
 
 A recruiter-facing ELT demo built on **Snowflake + dbt** using the AdventureWorks bicycle company dataset. Raw CSVs are loaded to Snowflake via dbt seeds, transformed through a layered model architecture, and exposed as Power BI-ready tables.
 
+[View the Power BI Report (PDF)](docs/AdventureWorks_Report.pdf)
+
 ---
 
 ## Pipeline Architecture
