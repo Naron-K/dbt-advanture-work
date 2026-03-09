@@ -1,0 +1,154 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Customer dimension — one row per customer with decoded attributes.
+    columns:
+      - name: customer_key
+        description: Primary key for customers.
+        tests:
+          - not_null
+          - unique
+      - name: full_name
+        tests:
+          - not_null
+      - name: marital_status
+        tests:
+          - accepted_values:
+              values: ['Married', 'Single']
+      - name: gender
+        tests:
+          - accepted_values:
+              values: ['Male', 'Female']
+
+  - name: dim_product
+    description: Product dimension — one row per product, enriched with subcategory and category names.
+    columns:
+      - name: product_key
+        description: Primary key for products.
+        tests:
+          - not_null
+          - unique
+      - name: product_name
+        tests:
+          - not_null
+      - name: product_cost
+        tests:
+          - not_null
+      - name: product_price
+        tests:
+          - not_null
+      - name: subcategory_name
+        tests:
+          - not_null
+      - name: category_name
+        tests:
+          - not_null
+
+  - name: dim_territory
+    description: Sales territory dimension.
+    columns:
+      - name: territory_key
+        description: Primary key for territories.
+        tests:
+          - not_null
+          - unique
+      - name: region
+        tests:
+          - not_null
+      - name: country
+        tests:
+          - not_null
+      - name: continent
+        tests:
+          - not_null
+
+  - name: dim_date
+    description: Date dimension enriched with year, month, quarter, and weekend flag.
+    columns:
+      - name: date_day
+        description: Primary key — one row per calendar date.
+        tests:
+          - not_null
+          - unique
+      - name: year
+        tests:
+          - not_null
+      - name: month_number
+        tests:
+          - not_null
+      - name: quarter
+        tests:
+          - not_null
+
+  - name: fct_sales
+    description: >
+      Central sales fact table. Each row is one order line item, enriched with
+      product, customer, and territory details plus computed revenue, cost, and profit.
+    columns:
+      - name: order_item_key
+        description: Surrogate key — unique per order line item.
+        tests:
+          - not_null
+          - unique
+      - name: order_number
+        tests:
+          - not_null
+      - name: order_line_item
+        tests:
+          - not_null
+      - name: order_date
+        tests:
+          - not_null
+      - name: product_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_key
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_key
+      - name: territory_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_territory')
+              field: territory_key
+      - name: order_quantity
+        tests:
+          - not_null
+      - name: revenue
+        tests:
+          - not_null
+      - name: cost
+        tests:
+          - not_null
+      - name: profit
+        tests:
+          - not_null
+
+  - name: fct_returns
+    description: Returns fact table joined with product and territory dimensions.
+    columns:
+      - name: return_date
+        tests:
+          - not_null
+      - name: product_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_key
+      - name: territory_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_territory')
+              field: territory_key
+      - name: return_quantity
+        tests:
+          - not_null

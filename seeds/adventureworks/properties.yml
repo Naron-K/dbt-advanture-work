@@ -1,0 +1,80 @@
+version: 2
+
+seeds:
+  - name: aw_sales_2020
+    config:
+      column_types:
+        OrderDate: date
+        StockDate: date
+        ProductKey: integer
+        CustomerKey: integer
+        TerritoryKey: integer
+        OrderLineItem: integer
+        OrderQuantity: integer
+
+  - name: aw_sales_2021
+    config:
+      column_types:
+        OrderDate: date
+        StockDate: date
+        ProductKey: integer
+        CustomerKey: integer
+        TerritoryKey: integer
+        OrderLineItem: integer
+        OrderQuantity: integer
+
+  - name: aw_sales_2022
+    config:
+      column_types:
+        OrderDate: date
+        StockDate: date
+        ProductKey: integer
+        CustomerKey: integer
+        TerritoryKey: integer
+        OrderLineItem: integer
+        OrderQuantity: integer
+
+  - name: aw_returns
+    config:
+      column_types:
+        ReturnDate: date
+        TerritoryKey: integer
+        ProductKey: integer
+        ReturnQuantity: integer
+
+  - name: aw_customers
+    config:
+      column_types:
+        CustomerKey: integer
+        BirthDate: date
+        AnnualIncome: integer
+        TotalChildren: integer
+
+  - name: aw_products
+    config:
+      column_types:
+        ProductKey: integer
+        ProductSubcategoryKey: integer
+        ProductCost: float
+        ProductPrice: float
+
+  - name: aw_product_categories
+    config:
+      column_types:
+        ProductCategoryKey: integer
+
+  - name: aw_product_subcategories
+    config:
+      column_types:
+        ProductSubcategoryKey: integer
+        ProductCategoryKey: integer
+
+  - name: aw_territories
+    config:
+      column_types:
+        SalesTerritoryKey: integer
+
+  - name: aw_calendar
+    config:
+      column_types:
+        Date: date

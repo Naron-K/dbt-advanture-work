@@ -1,0 +1,137 @@
+version: 2
+
+models:
+  - name: stg_aw_sales
+    description: Unioned sales transactions for 2020, 2021, and 2022 with standardised column names.
+    columns:
+      - name: order_number
+        description: Unique identifier for the order.
+        tests:
+          - not_null
+      - name: order_line_item
+        description: Line item number within the order.
+        tests:
+          - not_null
+      - name: order_date
+        tests:
+          - not_null
+      - name: product_key
+        tests:
+          - not_null
+      - name: customer_key
+        tests:
+          - not_null
+      - name: territory_key
+        tests:
+          - not_null
+      - name: order_quantity
+        tests:
+          - not_null
+
+  - name: stg_aw_customers
+    description: Customer dimension with decoded marital status, gender, and homeowner flag.
+    columns:
+      - name: customer_key
+        description: Primary key for customers.
+        tests:
+          - not_null
+          - unique
+      - name: full_name
+        tests:
+          - not_null
+      - name: marital_status
+        tests:
+          - accepted_values:
+              values: ['Married', 'Single']
+      - name: gender
+        tests:
+          - accepted_values:
+              values: ['Male', 'Female']
+
+  - name: stg_aw_products
+    description: Product dimension with standardised column names and cast numeric types.
+    columns:
+      - name: product_key
+        description: Primary key for products.
+        tests:
+          - not_null
+          - unique
+      - name: product_subcategory_key
+        tests:
+          - not_null
+      - name: product_cost
+        tests:
+          - not_null
+      - name: product_price
+        tests:
+          - not_null
+
+  - name: stg_aw_product_categories
+    description: Product category lookup.
+    columns:
+      - name: product_category_key
+        description: Primary key for product categories.
+        tests:
+          - not_null
+          - unique
+      - name: category_name
+        tests:
+          - not_null
+
+  - name: stg_aw_product_subcategories
+    description: Product subcategory lookup linking subcategories to categories.
+    columns:
+      - name: product_subcategory_key
+        description: Primary key for product subcategories.
+        tests:
+          - not_null
+          - unique
+      - name: product_category_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_aw_product_categories')
+              field: product_category_key
+
+  - name: stg_aw_territories
+    description: Sales territory lookup.
+    columns:
+      - name: territory_key
+        description: Primary key for territories.
+        tests:
+          - not_null
+          - unique
+      - name: region
+        tests:
+          - not_null
+      - name: country
+        tests:
+          - not_null
+      - name: continent
+        tests:
+          - not_null
+
+  - name: stg_aw_returns
+    description: Returns transactions with standardised column names.
+    columns:
+      - name: return_date
+        tests:
+          - not_null
+      - name: product_key
+        tests:
+          - not_null
+      - name: territory_key
+        tests:
+          - not_null
+      - name: return_quantity
+        tests:
+          - not_null
+
+  - name: stg_aw_calendar
+    description: Calendar date spine.
+    columns:
+      - name: date_day
+        description: Primary key — one row per calendar date.
+        tests:
+          - not_null
+          - unique

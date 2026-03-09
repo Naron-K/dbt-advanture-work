@@ -16,6 +16,11 @@ clean-targets:
     - "target"
     - "dbt_modules"
 
+seeds:
+  snowflake_workshop:
+    adventureworks:
+      +schema: adventureworks_raw
+
 models:
   snowflake_workshop:
     staging:
@@ -24,3 +29,6 @@ models:
     marts:
       materialized: table
       snowflake_warehouse: pc_dbt_wh_large
+      adventureworks:
+        materialized: table
+        snowflake_warehouse: pc_dbt_wh_large
